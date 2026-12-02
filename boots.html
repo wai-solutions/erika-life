@@ -144,6 +144,16 @@ details.chart th{font-weight:500;color:var(--mute)}
 .pay-row b{font:400 22px var(--serif);white-space:nowrap}
 .pay-row .btn{min-height:40px;padding:0 16px;margin-left:auto}
 .pay ol{margin:12px 0 0;padding-left:20px;font-size:14px;line-height:1.7;color:#4A3542}
+.pay-link{display:flex;justify-content:center;align-items:center;width:100%;margin-top:14px;text-decoration:none}
+.pay-alt{margin:12px 0 0;font-size:13px;color:var(--mute)}
+.pay-alt b{color:var(--plum);font-weight:500;white-space:nowrap}
+.linkbtn{background:none;border:0;padding:0;margin-left:4px;font:inherit;color:var(--rose);text-decoration:underline;cursor:pointer}
+.pay-qr{display:none;text-align:center;margin-top:14px}
+.pay-qr img{display:block;margin:0 auto;width:200px;height:auto;border-radius:12px;border:1px solid var(--line)}
+.pay-qr p{margin:8px auto 0;max-width:300px;font-size:.85rem;color:var(--mute)}
+@media (min-width:820px) and (hover:hover) and (pointer:fine){.pay-qr{display:block}.pay-link{display:none!important}.pay-alt .m,.st-m{display:none}}
+.st-d,.pay-alt .d{display:none}
+@media (min-width:820px) and (hover:hover) and (pointer:fine){.st-d,.pay-alt .d{display:inline}}
 pre{white-space:pre-wrap;text-align:left;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;font:14px/1.55 var(--sans);margin:0 0 14px}
 .acts{display:grid;gap:8px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--plum);color:#fff;border-radius:999px;padding:12px 22px;z-index:99;transition:transform .35s}
@@ -217,8 +227,11 @@ footer .ek{height:1.7em;vertical-align:-.55em;color:#FBF7F4}
   <p>Pay the 50% deposit with InstaPay, then send your order and screenshot to Erika.</p>
   <div class="pay">
     <p class="pay-k">Reserve your boots with InstaPay</p>
-    <div class="pay-row"><div><span>Deposit, 50%</span><b id="mDep"></b></div><div><span>Send money to</span><b id="mNum"></b></div><button class="btn line" id="mCopyNum" type="button">Copy number</button></div>
-    <ol><li>Open InstaPay, choose Send money, and send the deposit to this number.</li><li>Take a screenshot of the transfer.</li><li>Send the message below with your screenshot to Erika.</li></ol>
+    <div class="pay-row"><div><span>Deposit, 50%</span><b id="mDep"></b></div><div><span>Receiver</span><b class="mName">Erika</b></div></div>
+    <div class="pay-qr"><img src="img/instapay-qr.png" alt="InstaPay QR code for erika.szenes.katalin@instapay" width="200" height="214"></div>
+    <a class="btn rose pay-link" id="mPayLink" href="#" target="_blank" rel="noopener">Pay deposit with InstaPay</a>
+    <ol id="mSteps"><li><span class="st-m">Tap Pay deposit with InstaPay. Erika’s account opens in your InstaPay app.</span><span class="st-d">Scan the QR code with your phone. Erika’s account opens in your InstaPay app.</span></li><li>Check the receiver is <b class="mName">Erika</b>, enter the deposit and confirm.</li><li>Take a screenshot of the success screen, then send the message below with it to Erika.</li></ol>
+    <p class="pay-alt"><span class="m">Or send to </span><span class="d">No QR scanner? Send to </span><b id="mNum"></b> <button class="linkbtn" id="mCopyNum" type="button">Copy number</button></p>
   </div>
   <pre id="mMsg"></pre>
   <div class="acts">
@@ -231,12 +244,15 @@ footer .ek{height:1.7em;vertical-align:-.55em;color:#FBF7F4}
 
 <div data-site-footer></div>
 
-<script src="js/erika-config.js?v=6"></script>
+<script src="js/erika-config.js?v=7"></script>
 <script src="js/erika-calendar.js?v=1"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const API=window.ERIKA_API||'',PAY=window.ERIKA_PAY_BOOTS||'000 000 0000',IG='https://ig.me/m/erikalife.eg';
+const PAY_LINK=window.ERIKA_INSTAPAY_LINK||'',PAY_NAME=window.ERIKA_INSTAPAY_NAME||'Erika';
+$$('.mName').forEach(x=>x.textContent=PAY_NAME);
+if(PAY_LINK){$('#mPayLink').href=PAY_LINK}else{$('#mPayLink').remove();$('#mSteps').innerHTML='<li>Open InstaPay, choose Send money, and send the deposit to the number below.</li><li>Take a screenshot of the transfer.</li><li>Send the message below with your screenshot to Erika.</li>';$('.pay-qr').remove();$$('.pay-alt .d').forEach(x=>x.remove());$('.pay-alt .m').textContent='Send to ';$('.pay-alt .m').className=''}
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 fetch('index.html').then(r=>r.text()).then(t=>{const a=t.match(/<symbol id="bloom"[\s\S]*?<\/symbol>/),b=t.match(/<symbol id="wm"[\s\S]*?<\/symbol>/);$('#defs').innerHTML=(a?a[0]:'')+(b?b[0]:'')}).catch(()=>{});
 
@@ -304,7 +320,7 @@ Colour: ${c[0]}
 Size: ${st.size} (EU ${sz[1]})
 Quantity: ${st.qty}
 Total: ${egp(tot)}
-Deposit paid: ${egp(dep)} by InstaPay to ${PAY} (screenshot attached)
+Deposit paid: ${egp(dep)} by InstaPay to ${PAY_NAME} (screenshot attached)
 Balance on delivery: ${egp(tot-dep)}
 Name: ${$('#name').value.trim()}
 WhatsApp: ${$('#phone').value.trim()}${$('#notes').value.trim()?'\nNote: '+$('#notes').value.trim():''}${ref?'\nOrder ref: '+ref:''}`;

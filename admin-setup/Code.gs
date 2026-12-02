@@ -132,6 +132,17 @@ function doGet(e) {
     });
     return json_({ ok: true, stock: BOOT_STOCK, counts: c });
   }
+  /* Public: payment status for the visitor's own booking refs (no personal data) */
+  if (p.action === 'status') {
+    const want = String(p.ids || '').split(',').map(function (x) { return x.trim().toUpperCase(); }).filter(Boolean).slice(0, 5);
+    const out = {};
+    rows.forEach(function (r) {
+      const id = String(r.id).toUpperCase();
+      if (want.indexOf(id) < 0) return;
+      out[id] = r.status === 'cancelled' ? 'cancelled' : (String(r.paid).toLowerCase() === 'yes' ? 'paid' : 'waiting');
+    });
+    return json_({ ok: true, status: out });
+  }
   if (p.key !== ADMIN_KEY) return json_({ ok: false, error: 'key' });
   return json_({ ok: true, v: 2, stock: BOOT_STOCK, rows: rows.map(function (r) { delete r._row; return r; }), orders: orders_().map(function (r) { delete r._row; return r; }), requests: requests_().map(function (r) { delete r._row; return r; }), expenses: expenses_().map(function (r) { delete r._row; return r; }) });
 }

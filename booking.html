@@ -209,6 +209,21 @@ textarea{resize:vertical;min-height:90px}
 .pay-row b{font:400 1.4rem var(--sf);white-space:nowrap}
 .pay-row .btn{padding:10px 18px;margin-left:auto}
 .pay ol{margin:12px 0 0;padding-left:20px;font-size:.9rem;line-height:1.7;color:var(--ink-2)}
+.pay-link{display:flex;justify-content:center;width:100%;margin-top:14px}
+.pay-alt{margin:12px 0 0;font-size:.85rem;color:var(--mute)}
+.pay-alt b{color:var(--ink);font-weight:500;white-space:nowrap}
+.linkbtn{background:none;border:0;padding:0;margin-left:4px;font:inherit;color:var(--rose-d);text-decoration:underline;cursor:pointer}
+.pay-qr{display:none;text-align:center;margin-top:14px}
+.pay-qr img{display:block;margin:0 auto;width:200px;height:auto;border-radius:12px;border:1px solid var(--line)}
+.pay-qr p{margin:8px auto 0;max-width:300px;font-size:.85rem;color:var(--mute)}
+@media (min-width:820px) and (hover:hover) and (pointer:fine){.pay-qr{display:block}.pay-link{display:none!important}.pay-alt .m,.st-m{display:none}}
+.st-d,.pay-alt .d{display:none}
+@media (min-width:820px) and (hover:hover) and (pointer:fine){.st-d,.pay-alt .d{display:inline}}
+.pay-ref{display:block;text-align:left;margin:0 0 12px}
+.pay-ref span{display:block;font-size:.8rem;color:var(--mute);margin-bottom:4px}
+.pay-ref input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff}
+.mine .st{display:inline-block;margin-top:4px;font-size:.8rem;padding:2px 10px;border-radius:999px;background:#F3ECEF;color:var(--ink-2)}
+.mine .st.ok{background:var(--rose);color:#fff}
 .mbox{background:var(--bg);border-radius:24px;max-width:540px;width:100%;padding:40px 34px;text-align:center;animation:pop .6s var(--ease);max-height:92vh;overflow:auto}
 @keyframes pop{from{transform:translateY(30px) scale(.96);opacity:0}}
 .mbox .yay{width:72px;height:72px;margin:0 auto 10px;border-radius:50%;background:var(--rose);position:relative;font-size:0}
@@ -387,7 +402,7 @@ s.was{color:var(--mute);font-size:.7em;margin-right:6px;text-decoration-thicknes
       <div class="total" id="tkTotal"><span>Total <s class="was" id="tkWas">850 EGP</s></span><b id="tkAmt">500 EGP</b></div>
       <div class="go"><button class="btn btn-pink" id="bookGo" disabled>Reserve my spot</button></div>
     </div>
-    <div class="mine" id="mine"><h4>My requests on this device</h4><div id="mineList"></div></div>
+    <div class="mine" id="mine"><h4>My bookings on this device</h4><div id="mineList"></div></div>
   </aside>
 </main>
 
@@ -398,23 +413,27 @@ s.was{color:var(--mute);font-size:.7em;margin-right:6px;text-decoration-thicknes
   <p id="mText">Two quick steps to complete your booking.</p>
   <div class="pay" id="mPay">
     <p class="pay-k">Step 1 · Pay with InstaPay</p>
-    <div class="pay-row"><div><span>Amount</span><b id="payAmt">500 EGP</b></div><div><span>Send money to</span><b id="payNum"></b></div><button class="btn btn-ghost" id="payCopy" type="button">Copy number</button></div>
-    <ol><li>Open InstaPay, choose Send money, and send 500 EGP to Erika’s number above.</li><li>Take a screenshot of the transfer.</li></ol>
+    <div class="pay-row"><div><span>Amount</span><b id="payAmt">500 EGP</b></div><div><span>Receiver</span><b id="payName">Erika</b></div></div>
+    <div class="pay-qr"><img src="img/instapay-qr.png" alt="InstaPay QR code for erika.szenes.katalin@instapay" width="200" height="214"></div>
+    <a class="btn btn-pink pay-link" id="payLink" href="#" target="_blank" rel="noopener">Pay with InstaPay</a>
+    <ol id="paySteps"><li><span class="st-m">Tap Pay with InstaPay. Erika’s account opens in your InstaPay app.</span><span class="st-d">Scan the QR code with your phone. Erika’s account opens in your InstaPay app.</span></li><li>Check the receiver is <b class="payNameTxt">Erika</b>, enter <b class="payAmtTxt">500 EGP</b> and confirm.</li><li>Take a screenshot of the success screen. It shows your reference number.</li></ol>
+    <p class="pay-alt"><span class="m">Or send to </span><span class="d">No QR scanner? Send to </span><b id="payNum"></b> <button class="linkbtn" id="payCopy" type="button">Copy number</button></p>
   </div>
   <div class="pay">
     <p class="pay-k">Step 2 · Share your payment on WhatsApp</p>
     <div class="pay-row"><div><span>Send your screenshot to</span><b id="payWa"></b></div></div>
+    <label class="pay-ref"><span>InstaPay reference number (on your success screen)</span><input id="payRef" inputmode="numeric" autocomplete="off" placeholder="Optional, helps Erika find your payment fast"></label>
     <pre id="mMsg"></pre>
     <button class="btn btn-pink" id="mWa" style="width:100%">Send on WhatsApp</button>
     <p class="wa-hint" style="margin-top:8px">WhatsApp opens with your booking already written. Attach your screenshot and press send.</p>
   </div>
-  <p class="small" id="mSmall">Once your payment is checked, you receive your confirmation by email and WhatsApp, with your invite to join our community and follow our bouncing steps.</p>
+  <p class="small" id="mSmall">Once Erika sees your payment in her InstaPay account, you receive your confirmation by email and WhatsApp, with your invite to join our community and follow our bouncing steps. You can also check it here anytime under “My bookings on this device”.</p>
   <p class="small" style="margin-top:4px">Free cancellation with full refund up to 2 hours before your class. <a href="#cancel" data-cancel-chat style="color:var(--rose-d)">How to cancel</a></p>
   <button class="btn" id="mClose" style="margin-top:8px;background:none;color:var(--ink-2)">Close</button>
 </div></div>
 <div class="toast" id="toast"></div>
 
-<script src="js/erika-config.js?v=6"></script>
+<script src="js/erika-config.js?v=7"></script>
 <script src="js/erika-calendar.js?v=1"></script>
 <script>
 (()=>{
@@ -451,7 +470,9 @@ function pickEvent(id,scroll){
   try{history.replaceState(null,'','#'+id)}catch(err){}
   if(scroll)scrollTo(left()?'#s2':'#fullBox');
 }
-const PAY_NUM=window.ERIKA_INSTAPAY_NUMBER||'';$('#payNum').textContent=PAY_NUM;$('#payCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(PAY_NUM.replace(/\s/g,''));toast('Number copied')}catch(e){toast('Select the number and copy it')}});$('#payWa').textContent=localNum(PAY_WA);
+const PAY_NUM=window.ERIKA_INSTAPAY_NUMBER||'',PAY_NAME=window.ERIKA_INSTAPAY_NAME||'Erika';$('#payNum').textContent=PAY_NUM;
+$('#payName').textContent=PAY_NAME;$$('.payNameTxt').forEach(x=>x.textContent=PAY_NAME);
+if(PAY_LINK){$('#payLink').href=PAY_LINK}else{$('#payLink').remove();$('#paySteps').innerHTML='<li>Open InstaPay, choose Send money, and send the amount to Erika’s number below.</li><li>Take a screenshot of the transfer.</li>';$('.pay-qr').remove();$$('.pay-alt .d').forEach(x=>x.remove());$('.pay-alt .m').textContent='Send to ';$('.pay-alt .m').className=''}$('#payCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(PAY_NUM.replace(/\s/g,''));toast('Number copied')}catch(e){toast('Select the number and copy it')}});$('#payWa').textContent=localNum(PAY_WA);
 $$('[data-community]').forEach(a=>{a.href=window.erikaCommunityLink();a.target='_blank';a.rel='noopener'});
 
 /* ---- render ---- */
@@ -507,11 +528,14 @@ Object.entries(checksBy).forEach(([s,ok])=>{
 
 /* ---- submit ---- */
 let lastMsg='';
+let baseMsg='';
+function withRef(){const r=$('#payRef').value.trim();return r?baseMsg.replace('(screenshot attached)','(screenshot attached)\nInstaPay reference: '+r):baseMsg}
 function openModal(msg){
-  lastMsg=msg;$('#mMsg').textContent=msg;
+  baseMsg=msg;$('#payRef').value='';lastMsg=msg;$('#mMsg').textContent=msg;
   $('#modal').classList.add('on');burst(innerWidth/2,innerHeight/3,140);
 }
 function sendWa(num,msg){const u='https://api.whatsapp.com/send?phone='+num+'&text='+encodeURIComponent(msg);const w=window.open(u,'_blank','noopener');if(!w)location.href=u;try{navigator.clipboard.writeText(msg)}catch(e){}}
+$('#payRef').addEventListener('input',()=>{lastMsg=withRef();$('#mMsg').textContent=lastMsg});
 $('#mWa').addEventListener('click',()=>sendWa(PAY_WA,lastMsg));
 $('#askSpot').addEventListener('click',()=>sendWa(WA_NUM,`Hi Erika Life! The ${EV.place} bounce experience on ${EV.dayLabel} is complete. Can you tell me if a spot opens up, or when your next bounce experience is?`));
 $('#mClose').addEventListener('click',()=>$('#modal').classList.remove('on'));
@@ -534,15 +558,21 @@ Name: ${name}
 WhatsApp: ${phone}
 Email: ${email}${EV.membersOnly?'\nClub member no: '+member:''}
 ${st.first}${notes?'\nNote: '+notes:''}
-Paid: ${EV.price} EGP by InstaPay to ${window.ERIKA_INSTAPAY_NUMBER||''} (screenshot attached)${ref?'\nBooking ref: '+ref:''}`;
-  save(`${EV.place} · ${EV.dayLabel} · Size ${st.boot}${ref?' · Ref '+ref:''}`);
+Paid: ${EV.price} EGP by InstaPay to ${PAY_NAME} (screenshot attached)${ref?'\nBooking ref: '+ref:''}`;
+  save({t:`${EV.place} · ${EV.dayLabel} · Size ${st.boot}${ref?' · Ref '+ref:''}`,id:ref});
+  $('#payAmt').textContent=EV.price+' EGP';$$('.payAmtTxt').forEach(x=>x.textContent=EV.price+' EGP');
   openModal(msg);
 });
 
 /* local "my requests" */
 function load(){try{return JSON.parse(localStorage.getItem('erika-requests')||'[]')}catch(e){return[]}}
 function save(x){const a=load();a.unshift(x);try{localStorage.setItem('erika-requests',JSON.stringify(a.slice(0,5)))}catch(e){}showMine()}
-function showMine(){const a=load();if(!a.length)return;$('#mine').style.display='block';$('#mineList').innerHTML=a.map(x=>`<div>${String(x).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}</div>`).join('')}
+let PAID={};
+const escH=v=>String(v).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function badge(x){if(!x.id)return'';const p=PAID[x.id];if(p==='paid')return'<br><span class="st ok">Payment received · you are in</span>';if(p==='cancelled')return'<br><span class="st">Cancelled</span>';if(p==='waiting')return'<br><span class="st">Waiting for Erika to check your payment</span>';return''}
+function showMine(){const a=load();if(!a.length)return;$('#mine').style.display='block';$('#mineList').innerHTML=a.map(x=>{const o=typeof x==='string'?{t:x}:x;return`<div>${escH(o.t)}${badge(o)}</div>`}).join('')}
+async function loadStatus(){const ids=load().map(x=>x&&x.id).filter(Boolean);if(!API||!ids.length)return;
+  try{const r=await fetch(API+'?action=status&ids='+encodeURIComponent(ids.join(',')));const j=await r.json();if(j.ok&&j.status){PAID=j.status;showMine()}}catch(e){}}
 
 /* toast + confetti */
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
@@ -559,7 +589,7 @@ function mini(el){const r=el.getBoundingClientRect();burst(r.left+r.width/2,r.to
 
 document.addEventListener('bounce:select',e=>pickEvent(e.detail.id,true));
 addEventListener('hashchange',()=>pickEvent(location.hash.slice(1)));
-showEvent();renderBoots();unlock();showMine();loadCounts();setInterval(loadCounts,30000);
+showEvent();renderBoots();unlock();showMine();loadCounts();loadStatus();setInterval(()=>{loadCounts();loadStatus()},30000);
 const h0=location.hash.slice(1);if(h0&&EVENTS.some(x=>x.id===h0))pickEvent(h0);
 })();
 </script>

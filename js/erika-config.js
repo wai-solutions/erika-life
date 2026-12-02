@@ -9,8 +9,11 @@ window.ERIKA_PAY_BOOTS = window.ERIKA_INSTAPAY_NUMBER;
 window.ERIKA_WHATSAPP = '201043945494';
 
 /* ---------- Payments (change here, the whole site follows) ---------- */
-/* InstaPay payment link (optional). Empty = booking page shows ERIKA_INSTAPAY_NUMBER with a Copy number button */
-window.ERIKA_INSTAPAY_LINK = '';
+/* InstaPay payment link: opens Erika's account in the InstaPay app (booking + boots).
+   The number above stays as a backup for people paying from a computer. Empty = number + Copy number only. */
+window.ERIKA_INSTAPAY_LINK = 'https://ipn.eg/S/erika.szenes.katalin/instapay/4h4Vbw';
+/* Name people should see as the receiver in InstaPay before they confirm */
+window.ERIKA_INSTAPAY_NAME = 'Erika Szenes Katalin';
 /* WhatsApp number that receives the InstaPay screenshot (same format as above) */
 window.ERIKA_PAY_WHATSAPP = '201043945494';
 /* WhatsApp community invite link (WhatsApp > Communities > Invite via link). Leave '' until it exists:
