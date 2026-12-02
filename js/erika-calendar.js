@@ -69,11 +69,11 @@
     el.classList.add('bc');
 
     function status(e) {
-      if (Date.now() >= e.endUTC) return { t: 'Done', done: true };
-      if (Date.now() >= e.startUTC) return { t: 'Happening now', done: true };
+      if (Date.now() >= e.endUTC) return { t: 'Closed · tap for early bird on the next one', done: true };
+      if (Date.now() >= e.startUTC) return { t: 'Happening now · booking closed', done: true };
       var l = spotsLeft(e, data);
       var stock = (data && data.stock) || { S: 2, M: 8, L: 1 }, tot = Object.keys(stock).reduce(function (a, k) { return a + (+stock[k]); }, 0);
-      return l ? { t: l + ' of ' + tot + ' spots left' } : { t: 'Bounce experience completed', full: true };
+      return l ? { t: l + ' of ' + tot + ' spots left' } : { t: 'Fully booked', full: true };
     }
     function go(id) {
       if (mode === 'select') { sel = id; draw(); el.dispatchEvent(new CustomEvent('bounce:select', { bubbles: true, detail: { id: id } })); }

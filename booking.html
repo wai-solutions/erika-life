@@ -293,6 +293,14 @@ s.was{color:var(--mute);font-size:.7em;margin-right:6px;text-decoration-thicknes
 .full h2 em{color:#FBD0E0}
 .full p{color:rgba(255,255,255,.85);max-width:30em;margin:0 auto 22px}
 .full-acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.full .btn-ghost{color:#fff;border-color:rgba(255,255,255,.6)}.full .btn-ghost:hover{background:#fff;color:var(--plum)}
+.eb{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:20px;margin:0 auto 18px;max-width:520px;text-align:left}
+.eb .eb-k{margin:0 0 12px;color:#FBD0E0;font-weight:500;max-width:none;text-align:left}
+.eb-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.eb input{width:100%;padding:13px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:#fff;color:var(--ink);font:inherit}
+.eb .btn{width:100%;justify-content:center}
+.eb .eb-note{margin:10px 0 0;font-size:.85rem;max-width:none;text-align:left}
+@media(max-width:560px){.eb-row{grid-template-columns:1fr}.full{padding:32px 20px}}
 .full .btn-ghost{color:#fff;border-color:rgba(255,255,255,.6)}
 .full .btn-ghost:hover{background:#fff;color:var(--plum)}
 .pay .btn{text-decoration:none}
@@ -383,11 +391,17 @@ s.was{color:var(--mute);font-size:.7em;margin-right:6px;text-decoration-thicknes
       </div>
 
       <div class="full" id="fullBox" hidden>
-        <span class="ev-tag">Bounce experience completed</span>
+        <span class="ev-tag" id="fullTag">Fully booked</span>
         <h2>Every spot is <em>reserved.</em></h2>
-        <p>Thank you for the love. Ask Erika Life about a free spot, or pick another bounce experience in the calendar.</p>
+        <p id="fullText">Booking is not available for this bounce experience.</p>
+        <form class="eb" id="ebForm">
+          <p class="eb-k">Get your early bird spot on our next bounce experience</p>
+          <div class="eb-row"><input id="ebName" required autocomplete="name" placeholder="Your name"><input id="ebPhone" required type="tel" inputmode="tel" autocomplete="tel" placeholder="Your WhatsApp number"></div>
+          <button class="btn btn-pink" type="submit" id="ebGo">Send my early bird request</button>
+          <p class="eb-note">Once booking opens, we message you first to complete your booking.</p>
+        </form>
         <div class="full-acts">
-          <button class="btn btn-pink" type="button" id="askSpot">Message Erika Life</button>
+          <button class="btn btn-ghost" type="button" id="askSpot">Ask about a free spot</button>
           <a class="btn btn-ghost" data-community href="#">Join our community</a>
         </div>
       </div>
@@ -434,7 +448,7 @@ s.was{color:var(--mute);font-size:.7em;margin-right:6px;text-decoration-thicknes
 <div class="toast" id="toast"></div>
 
 <script src="js/erika-config.js?v=8"></script>
-<script src="js/erika-calendar.js?v=1"></script>
+<script src="js/erika-calendar.js?v=2"></script>
 <script>
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -483,10 +497,14 @@ function renderBoots(){
     const txt=mine?`Your spot · ${lf?lf+' more left':'last spot'}`:(b.n===1?'Only 1 spot left':b.n?b.n+' spots left':'Reserved');
     return `<button class="opt boot${mine?' sel':''}" data-boot="${b.s}" ${b.n?'':'disabled'} aria-pressed="${mine}"><b>Size ${b.s}</b><small>${b.eu}</small><div class="pairs">${dots}</div><div class="left">${txt}</div></button>`}).join('');
   const l=left(),full=l===0||started();
-  $('#evSpots').innerHTML=started()?'This class has started':full?'<b>Class completed</b> · all spots reserved':`<b>${l}</b> of ${total()} spots left`;
+  const ended=Date.now()>=(EV.endUTC||EV.startUTC);
+  $('#evSpots').innerHTML=started()?(ended?'<b>Closed</b> · booking not available':'<b>Happening now</b> · booking closed'):full?'<b>Fully booked</b> · all spots reserved':`<b>${l}</b> of ${total()} spots left`;
+  $('#fullTag').textContent=started()?'Closed':'Fully booked';
+  $('#fullText').textContent=started()?'Booking is not available for this bounce experience. Send us your early bird request and save your spot on our next one.':'Every pair of boots is booked. Ask us about a free spot, or save your early bird spot on our next bounce experience.';
+  $('#askSpot').hidden=started();
   $('#openSteps').hidden=full;$('#fullBox').hidden=!full;$('.summary').style.display=full?'none':'';
   $('.layout').classList.toggle('solo',full);
-  $('#fullBox h2').innerHTML=started()?'This bounce experience is <em>done.</em>':'Every spot is <em>reserved.</em>';
+  $('#fullBox h2').innerHTML=started()?'This bounce experience is <em>closed.</em>':'Every spot is <em>reserved.</em>';
 }
 
 function nameOk(){return $('#name').value.trim().length>=2}
@@ -537,7 +555,18 @@ function openModal(msg){
 function sendWa(num,msg){const u='https://api.whatsapp.com/send?phone='+num+'&text='+encodeURIComponent(msg);const w=window.open(u,'_blank','noopener');if(!w)location.href=u;try{navigator.clipboard.writeText(msg)}catch(e){}}
 $('#payRef').addEventListener('input',()=>{lastMsg=withRef();$('#mMsg').textContent=lastMsg});
 $('#mWa').addEventListener('click',()=>sendWa(PAY_WA,lastMsg));
-$('#askSpot').addEventListener('click',()=>sendWa(WA_NUM,`Hi Erika Life! The ${EV.place} bounce experience on ${EV.dayLabel} is complete. Can you tell me if a spot opens up, or when your next bounce experience is?`));
+$('#askSpot').addEventListener('click',()=>sendWa(WA_NUM,`Hi Erika Life! The ${EV.place} bounce experience on ${EV.dayLabel} is fully booked. Can you tell me if a spot opens up?`));
+$('#ebForm').addEventListener('submit',async e=>{e.preventDefault();
+  const name=$('#ebName').value.trim(),phone=$('#ebPhone').value.trim();if(!name||!phone)return;
+  const msg=`EARLY BIRD\nHi Erika Life! Please save me an early bird spot on your next bounce experience, and send me the booking once it opens.\nName: ${name}\nWhatsApp: ${phone}\n(I saw: ${EV.place} · ${EV.dayLabel})`;
+  if(API){const b=$('#ebGo');b.disabled=true;b.textContent='Saving your request…';
+    try{let src='';try{src=sessionStorage.getItem('erikaSrc')||''}catch(x){}
+      await fetch(API,{method:'POST',body:JSON.stringify({type:'request',topic:'Early bird',name,email:'',phone,message:`Early bird spot on the next bounce experience. Saw: ${EV.place} · ${EV.dayLabel}`,source:src,page:location.pathname})})}catch(x){}
+    b.disabled=false;b.textContent='Send my early bird request'}
+  save({t:`Early bird request · next bounce experience`});
+  toast('Request saved. WhatsApp opens to send it.');sendWa(WA_NUM,msg);
+  if(window.gtag)try{gtag('event','generate_lead',{lead_type:'early_bird'})}catch(x){}
+});
 $('#mClose').addEventListener('click',()=>$('#modal').classList.remove('on'));
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')$('#modal').classList.remove('on')});
 
