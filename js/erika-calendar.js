@@ -69,7 +69,7 @@
     el.classList.add('bc');
 
     function status(e) {
-      if (Date.now() >= e.endUTC) return { t: 'Closed · tap for early bird on the next one', done: true };
+      if (Date.now() >= e.endUTC) return { t: 'Closed', done: true };
       if (Date.now() >= e.startUTC) return { t: 'Happening now · booking closed', done: true };
       var l = spotsLeft(e, data);
       var stock = (data && data.stock) || { S: 2, M: 8, L: 1 }, tot = Object.keys(stock).reduce(function (a, k) { return a + (+stock[k]); }, 0);
@@ -91,7 +91,7 @@
         } else cells += '<span class="bc-d' + (ds === today ? ' today' : '') + '">' + d + '</span>';
       }
       var mi = cur.y * 12 + cur.m;
-      var list = inMonth.map(function (e) {
+      var list = inMonth.filter(function (e) { return Date.now() < e.endUTC; }).map(function (e) {
         var s = status(e), p = e.date.split('-'), wd = WD[new Date(e.date + 'T00:00').getDay()];
         var tag = mode === 'select' ? 'button type="button"' : 'a href="booking.html#' + esc(e.id) + '"';
         return '<' + tag + ' class="bc-item' + (s.done ? ' done' : '') + (sel === e.id ? ' sel' : '') + '" data-ev="' + esc(e.id) + '">' +

@@ -448,7 +448,7 @@ s.was{color:var(--mute);font-size:.7em;margin-right:6px;text-decoration-thicknes
 <div class="toast" id="toast"></div>
 
 <script src="js/erika-config.js?v=8"></script>
-<script src="js/erika-calendar.js?v=2"></script>
+<script src="js/erika-calendar.js?v=3"></script>
 <script>
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -617,9 +617,10 @@ function loop(){cx.clearRect(0,0,innerWidth,innerHeight);parts.forEach(p=>{p.vy+
 function mini(el){const r=el.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,40)}
 
 document.addEventListener('bounce:select',e=>pickEvent(e.detail.id,true));
-addEventListener('hashchange',()=>pickEvent(location.hash.slice(1)));
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h==='early'){$('#fullBox').scrollIntoView({behavior:'smooth'});return}pickEvent(h)});
 showEvent();renderBoots();unlock();showMine();loadCounts();loadStatus();setInterval(()=>{loadCounts();loadStatus()},30000);
 const h0=location.hash.slice(1);if(h0&&EVENTS.some(x=>x.id===h0))pickEvent(h0);
+if(h0==='early'&&!$('#fullBox').hidden)setTimeout(()=>{$('#fullBox').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>$('#ebName').focus({preventScroll:true}),600)},300);
 })();
 </script>
 <script>document.addEventListener('click',function(e){var b=e.target.closest('[data-cancel-chat]');if(!b)return;e.preventDefault();var m=document.getElementById('modal');if(m&&m.classList.contains('on'))document.getElementById('mClose').click();if(window.erikaChat)window.erikaChat(true,'Cancel a booking')});</script>
