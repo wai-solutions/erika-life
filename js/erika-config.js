@@ -14,6 +14,8 @@ window.ERIKA_WHATSAPP = '201043945494';
 window.ERIKA_INSTAPAY_LINK = 'https://ipn.eg/S/erika.szenes.katalin/instapay/4h4Vbw';
 /* Name people should see as the receiver in InstaPay before they confirm */
 window.ERIKA_INSTAPAY_NAME = 'Erika Szenes Katalin';
+/* Quick pay popup amount in EGP (footer/menu "Quick pay" button, or erikalife.com/#pay). 0 = price of the next bounce experience */
+window.ERIKA_QUICK_PAY_AMOUNT = 500;
 /* WhatsApp number that receives the InstaPay screenshot (same format as above) */
 window.ERIKA_PAY_WHATSAPP = '201043945494';
 /* WhatsApp community invite link (WhatsApp > Communities > Invite via link). Leave '' until it exists:

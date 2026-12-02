@@ -106,7 +106,7 @@
     m.innerHTML='<div class="snm-in">'+
       '<nav aria-label="The journey"><p class="snm-k">The journey</p><ol>'+journey+'</ol></nav>'+
       '<div class="snm-side"><h2>Ready to <em>bounce?</em></h2>'+
-        '<div class="snm-acts"><a class="a1" href="booking.html"'+cur('booking.html')+'>Book your bounce</a><a class="a2" href="boots.html"'+cur('boots.html')+'>Get your boots</a><a class="a2" data-community href="#" target="_blank" rel="noopener">Join Erika community</a></div>'+
+        '<div class="snm-acts"><a class="a1" href="booking.html"'+cur('booking.html')+'>Book your bounce</a><a class="a2" href="boots.html"'+cur('boots.html')+'>Get your boots</a><a class="a2" data-community href="#" target="_blank" rel="noopener">Join Erika community</a><a class="a2" data-quick-pay href="#pay">Quick pay</a></div>'+
         (HOME?'':'<a class="snm-home" href="index.html">← Back to home</a>')+
         '<div class="snm-soc"><p class="snm-k">Follow Erika</p><div class="soc">'+SOC+'</div></div>'+
       '</div></div>';
@@ -175,7 +175,7 @@
       '<div><a class="sf-brand" href="'+(HOME?'#top':'index.html')+'"'+go+' aria-label="Erika Life, home"><svg aria-hidden="true"><use href="#bloom"/></svg><span class="ek" aria-hidden="true" style="height:46px"><svg><use href="#wm"/></svg></span></a>'+
         '<p class="sf-tag">'+WM+' Life | Bounce Experiences | Bounce experience classes with boots. New places, new people, new experiences.<br>From Hungary to Egypt, from Egypt to worldwide.<br>Where joy meets power. Where souls go back to nature.</p></div>'+
       '<nav aria-label="Footer journey"><h3>The journey</h3><ol>'+journey+'</ol></nav>'+
-      '<div><h3>Ready to bounce?</h3><div class="sf-acts"><a class="a1" href="booking.html">Book your bounce</a><a class="a2" href="boots.html">Get your boots</a><a class="a3" data-community href="#" target="_blank" rel="noopener">Join Erika community</a></div>'+
+      '<div><h3>Ready to bounce?</h3><div class="sf-acts"><a class="a1" href="booking.html">Book your bounce</a><a class="a2" href="boots.html">Get your boots</a><a class="a3" data-community href="#" target="_blank" rel="noopener">Join Erika community</a><a class="a2" data-quick-pay href="#pay">Quick pay</a></div>'+
         '<h3 style="margin-top:30px">Follow Erika</h3><div class="soc">'+SOC+'</div></div>'+
       '</div>'+
       '<div class="sf-c"><span>© 2026 '+WM+' Life</span><span>Bounce experiences in Egypt</span></div>';
@@ -210,4 +210,56 @@
   function add(src){var s=document.createElement('script');s.src=src;s.defer=true;document.head.appendChild(s)}
   if(window.ERIKA_API===undefined)add('js/erika-config.js?v=6');
   add('js/erika-chat.js?v=7');
+})();
+
+/* ---- Quick pay: full-screen InstaPay QR for paying on the spot (footer/menu "Quick pay", or erikalife.com/#pay) ---- */
+(function(){
+  var css='.qp{position:fixed;inset:0;z-index:300;background:#2A1222;color:#FBF7F4;display:none;overflow:auto;font-family:"DM Sans",system-ui,sans-serif}'+
+  '.qp.on{display:block}.qp-in{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px 20px 34px;gap:14px}'+
+  '.qp-k{margin:0;font-size:15px;color:#F4B6CF}.qp-amt{margin:0;font:400 clamp(48px,14vw,76px)/1 "Playfair Display",Georgia,serif}'+
+  '.qp-to{margin:0;font-size:15px;opacity:.85}.qp-to b{font-weight:500;opacity:1}'+
+  '.qp-qr{background:#fff;border-radius:22px;padding:14px;width:min(78vw,52vh,380px)}.qp-qr img{display:block;width:100%;height:auto}'+
+  '.qp ol{margin:4px 0 0;padding-left:20px;text-align:left;max-width:380px;font-size:15px;line-height:1.65;opacity:.9}'+
+  '.qp-acts{display:grid;gap:10px;width:100%;max-width:380px;margin-top:6px}'+
+  '.qp-acts a,.qp-acts button{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:999px;font:500 16px "DM Sans",system-ui,sans-serif;cursor:pointer;text-decoration:none}'+
+  '.qp-pay{background:#CC3370;color:#fff;border:0}.qp-wa{background:none;color:#FBF7F4;border:1.5px solid rgba(251,247,244,.55)}'+
+  '.qp-x{position:fixed;top:14px;right:14px;width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(251,247,244,.5);background:#2A1222;color:#FBF7F4;font:400 26px/1 system-ui;cursor:pointer}'+
+  '@media (min-width:820px) and (hover:hover) and (pointer:fine){.qp-pay{display:none!important}}';
+  var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+  var box,lock=null;
+  function amount(){var a=+window.ERIKA_QUICK_PAY_AMOUNT;if(a)return a;var E=(window.ERIKA_EVENTS||[]).filter(function(e){return !e.endUTC||e.endUTC>Date.now()});return (E[0]&&E[0].price)||500}
+  function build(){
+    box=document.createElement('div');box.className='qp';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label','Quick pay with InstaPay');
+    box.innerHTML='<button class="qp-x" type="button" aria-label="Close">&times;</button><div class="qp-in">'+
+      '<p class="qp-k">Quick pay with InstaPay</p><p class="qp-amt"><span data-qp-amt></span> EGP</p>'+
+      '<p class="qp-to">to <b data-qp-name></b></p>'+
+      '<div class="qp-qr"><img src="img/instapay-qr.png" alt="InstaPay QR code for erika.szenes.katalin@instapay" width="380" height="406"></div>'+
+      '<ol><li>Scan with your phone camera or the InstaPay app.</li><li>Check the receiver is <b data-qp-name></b>, enter <b><span data-qp-amt></span> EGP</b> and confirm.</li><li>Show Erika your success screen.</li></ol>'+
+      '<div class="qp-acts"><a class="qp-pay" target="_blank" rel="noopener">Pay with InstaPay on this phone</a><button class="qp-wa" type="button">Send my screenshot on WhatsApp</button></div></div>';
+    document.body.appendChild(box);
+    box.querySelector('.qp-x').addEventListener('click',close);
+    box.querySelector('.qp-wa').addEventListener('click',function(){
+      var n=String(window.ERIKA_PAY_WHATSAPP||window.ERIKA_WHATSAPP||'').replace(/\D/g,'');
+      var m='QUICK PAY\nHi Erika! I just paid '+amount()+' EGP by InstaPay to '+(window.ERIKA_INSTAPAY_NAME||'Erika')+' (screenshot attached).\nName: ';
+      var u='https://api.whatsapp.com/send?phone='+n+'&text='+encodeURIComponent(m);var w=window.open(u,'_blank','noopener');if(!w)location.href=u});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&box.classList.contains('on'))close()});
+  }
+  function open(){
+    if(!box)build();
+    var a=amount(),nm=window.ERIKA_INSTAPAY_NAME||'Erika',link=window.ERIKA_INSTAPAY_LINK||'';
+    box.querySelectorAll('[data-qp-amt]').forEach(function(x){x.textContent=a});
+    box.querySelectorAll('[data-qp-name]').forEach(function(x){x.textContent=nm});
+    var pb=box.querySelector('.qp-pay');if(link){pb.href=link;pb.style.display=''}else pb.style.display='none';
+    if(window.SiteNav)window.SiteNav.close();
+    box.classList.add('on');document.documentElement.style.overflow='hidden';box.querySelector('.qp-x').focus();
+    try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(function(l){lock=l}).catch(function(){})}catch(e){}
+    if(window.gtag)try{gtag('event','quick_pay_open',{value:a,currency:'EGP'})}catch(e){}
+  }
+  function close(){box.classList.remove('on');document.documentElement.style.overflow='';if(lock){try{lock.release()}catch(e){}lock=null}
+    if(location.hash==='#pay')try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+  window.erikaQuickPay=open;
+  document.addEventListener('click',function(e){var a=e.target.closest('[data-quick-pay]');if(!a)return;e.preventDefault();e.stopPropagation();open()},true);
+  function fromHash(){if(location.hash==='#pay')open()}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fromHash);else fromHash();
+  addEventListener('hashchange',fromHash);
 })();
