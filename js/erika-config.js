@@ -4,13 +4,13 @@ window.ERIKA_API = 'https://script.google.com/macros/s/AKfycbxJjai9y-lZYJWp8ca3M
 /* InstaPay number for boots orders (50% deposit) */
 window.ERIKA_PAY_BOOTS = '000 000 0000';
 /* Erika's WhatsApp number, international format without + or spaces (Egypt: 20 then the number without the first 0, e.g. 201001234567) */
-window.ERIKA_WHATSAPP = '201010078287';
+window.ERIKA_WHATSAPP = '201043945494';
 
 /* ---------- Payments (change here, the whole site follows) ---------- */
 /* InstaPay payment link for bounce experience bookings */
 window.ERIKA_INSTAPAY_LINK = 'https://ipn.eg/S/inasbakeer/instapay/4CM3ky';
 /* WhatsApp number that receives the InstaPay screenshot (same format as above) */
-window.ERIKA_PAY_WHATSAPP = '201010078287';
+window.ERIKA_PAY_WHATSAPP = '201043945494';
 /* WhatsApp community invite link (WhatsApp > Communities > Invite via link). Leave '' until it exists:
    the "Join our community" buttons then open a WhatsApp chat asking to be added. */
 window.ERIKA_COMMUNITY = '';
