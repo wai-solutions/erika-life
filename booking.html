@@ -398,8 +398,8 @@ s.was{color:var(--mute);font-size:.7em;margin-right:6px;text-decoration-thicknes
   <p id="mText">Two quick steps to complete your booking.</p>
   <div class="pay" id="mPay">
     <p class="pay-k">Step 1 · Pay with InstaPay</p>
-    <div class="pay-row"><div><span>Amount</span><b id="payAmt">500 EGP</b></div><a class="btn btn-pink" id="payLink" href="#" target="_blank" rel="noopener">Pay with InstaPay</a></div>
-    <ol><li>The button opens InstaPay with Erika Life’s account ready.</li><li>Send 500 EGP and take a screenshot of the transfer.</li></ol>
+    <div class="pay-row"><div><span>Amount</span><b id="payAmt">500 EGP</b></div><div><span>Send money to</span><b id="payNum"></b></div><button class="btn btn-ghost" id="payCopy" type="button">Copy number</button></div>
+    <ol><li>Open InstaPay, choose Send money, and send 500 EGP to Erika’s number above.</li><li>Take a screenshot of the transfer.</li></ol>
   </div>
   <div class="pay">
     <p class="pay-k">Step 2 · Share your payment on WhatsApp</p>
@@ -451,7 +451,7 @@ function pickEvent(id,scroll){
   try{history.replaceState(null,'','#'+id)}catch(err){}
   if(scroll)scrollTo(left()?'#s2':'#fullBox');
 }
-$('#payLink').href=PAY_LINK;$('#payWa').textContent=localNum(PAY_WA);
+const PAY_NUM=window.ERIKA_INSTAPAY_NUMBER||'';$('#payNum').textContent=PAY_NUM;$('#payCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(PAY_NUM.replace(/\s/g,''));toast('Number copied')}catch(e){toast('Select the number and copy it')}});$('#payWa').textContent=localNum(PAY_WA);
 $$('[data-community]').forEach(a=>{a.href=window.erikaCommunityLink();a.target='_blank';a.rel='noopener'});
 
 /* ---- render ---- */
@@ -534,7 +534,7 @@ Name: ${name}
 WhatsApp: ${phone}
 Email: ${email}${EV.membersOnly?'\nClub member no: '+member:''}
 ${st.first}${notes?'\nNote: '+notes:''}
-Paid: ${EV.price} EGP by InstaPay (screenshot attached)${ref?'\nBooking ref: '+ref:''}`;
+Paid: ${EV.price} EGP by InstaPay to ${window.ERIKA_INSTAPAY_NUMBER||''} (screenshot attached)${ref?'\nBooking ref: '+ref:''}`;
   save(`${EV.place} · ${EV.dayLabel} · Size ${st.boot}${ref?' · Ref '+ref:''}`);
   openModal(msg);
 });

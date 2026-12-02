@@ -46,7 +46,7 @@ Until this is done, the admin button still marks the booking paid and opens What
 
 ## How a booking works now (Heliopolis Sporting Club, 1 Dec 2026)
 1. The visitor picks a boots size: that pair is reserved at once and shown as taken to everyone else.
-2. They pay with the InstaPay link and share the screenshot on WhatsApp.
+2. They pay by InstaPay to Erika’s number and share the screenshot on WhatsApp.
 3. In the admin panel, after checking InstaPay, press **Paid · send confirmation**: it marks the booking paid, emails the confirmation, and opens WhatsApp with the confirmation message (press send).
 4. When all 11 pairs are reserved, the booking page shows **Class completed** with a button to message Erika Life.
 
@@ -57,4 +57,4 @@ Until this is done, the admin button still marks the booking paid and opens What
 4. From then on, every "Join our community" button, every confirmation email and every confirmation WhatsApp includes the link.
 
 ## Next class settings
-Everything about the next class (place, date, time, map, price, InstaPay link, payment WhatsApp number) lives in `js/erika-config.js`.
+Everything about the next class (place, date, time, map, price, InstaPay number, payment WhatsApp number) lives in `js/erika-config.js`.

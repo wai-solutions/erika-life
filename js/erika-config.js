@@ -1,14 +1,16 @@
 /* Erika Life — site settings */
 /* Paste the Google Apps Script web app URL here after setup (see admin-setup/SETUP.md) */
 window.ERIKA_API = 'https://script.google.com/macros/s/AKfycbxJjai9y-lZYJWp8ca3M1IiCWRtUenx6HE0VKCXkQATp0F1o7LxVDf-IMhFiQU8DxhO/exec';
+/* Erika's InstaPay account: mobile number people send money to (class bookings + boots deposits) */
+window.ERIKA_INSTAPAY_NUMBER = '0111 689 9500';
 /* InstaPay number for boots orders (50% deposit) */
-window.ERIKA_PAY_BOOTS = '000 000 0000';
+window.ERIKA_PAY_BOOTS = window.ERIKA_INSTAPAY_NUMBER;
 /* Erika's WhatsApp number, international format without + or spaces (Egypt: 20 then the number without the first 0, e.g. 201001234567) */
 window.ERIKA_WHATSAPP = '201043945494';
 
 /* ---------- Payments (change here, the whole site follows) ---------- */
-/* InstaPay payment link for bounce experience bookings */
-window.ERIKA_INSTAPAY_LINK = 'https://ipn.eg/S/inasbakeer/instapay/4CM3ky';
+/* InstaPay payment link (optional). Empty = booking page shows ERIKA_INSTAPAY_NUMBER with a Copy number button */
+window.ERIKA_INSTAPAY_LINK = '';
 /* WhatsApp number that receives the InstaPay screenshot (same format as above) */
 window.ERIKA_PAY_WHATSAPP = '201043945494';
 /* WhatsApp community invite link (WhatsApp > Communities > Invite via link). Leave '' until it exists:
