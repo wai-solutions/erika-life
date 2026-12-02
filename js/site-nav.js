@@ -31,7 +31,7 @@
   '.sn.open .sn-menu i::before{transform:translateY(3.5px) rotate(45deg)}.sn.open .sn-menu i::after{transform:translateY(-3.5px) rotate(-45deg)}'+
   '.sn.open .sn-btn{opacity:0;pointer-events:none}'+
   /* full-screen menu */
-  '.snm{position:fixed;inset:0;z-index:79;background:#2A1222;color:#FBF7F4;overflow-y:auto;opacity:0;visibility:hidden;transition:opacity .45s,visibility 0s .45s;font-family:"DM Sans",system-ui,sans-serif}'+
+  '.snm{position:fixed;inset:0;z-index:79;background:#2A1222;color:#FBF7F4;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;opacity:0;visibility:hidden;transition:opacity .45s,visibility 0s .45s;font-family:"DM Sans",system-ui,sans-serif}'+
   '.snm.open{opacity:1;visibility:visible;transition:opacity .45s}'+
   '.snm::after{content:"";position:fixed;right:-14vw;bottom:-16vh;width:70vmin;height:70vmin;border-radius:50%;background:radial-gradient(circle,rgba(204,51,112,.35),rgba(204,51,112,0) 70%);pointer-events:none}'+
   '.snm a{color:inherit;text-decoration:none}'+
@@ -58,6 +58,8 @@
   '.soc svg{width:22px;height:22px}'+
   'body.sn-lock{overflow:hidden}'+
   '@media(max-width:860px){.snm-in{grid-template-columns:minmax(0,1fr);align-items:start;gap:30px;padding-top:96px}.snm-side{border-left:0;padding-left:0;border-top:1px solid rgba(251,247,244,.14);padding-top:26px}.snm ol a{font-size:clamp(26px,7vw,36px);padding:3px 0}.snm-acts{max-width:none}}'+
+  '@media(max-width:860px){.snm-in{gap:14px;padding-top:max(78px,10vh);padding-bottom:calc(24px + env(safe-area-inset-bottom))}.snm-k{margin-bottom:8px}.snm ol a{font-size:clamp(20px,min(6vw,3.3vh),32px);line-height:1.18;padding:1px 0}.snm-side{padding-top:16px}.snm-side h2{font-size:clamp(22px,min(6vw,3.4vh),30px);margin-bottom:12px}.snm-acts{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:dense;gap:8px}.snm-acts [data-community]{grid-column:1/-1}.sn.open{background:#2A1222!important}.snm-acts a{min-height:44px;font-size:15px;padding:0 10px;text-align:center}.snm-acts .a1{grid-column:1/-1}.snm-soc{margin-top:16px;padding-right:76px}.snm-soc .snm-k{display:none}.snm .soc a{width:42px;height:42px}.snm .soc svg{width:19px;height:19px}}'+
+  '@media(max-width:860px) and (max-height:700px){.snm-side h2{display:none}.snm-side{padding-top:14px}}'+
   '@media(max-width:700px){.sn-boots{display:none}}'+
   '@media(max-width:480px){.sn-book{display:none}.sn-brand>svg{width:38px;height:38px}.sn-brand .ek{height:32px}}'+
   /* footer */
@@ -102,7 +104,7 @@
       '<a class="sn-btn sn-boots" href="boots.html"'+cur('boots.html')+'>Get your boots</a>'+
       '<a class="sn-btn sn-book" href="booking.html"'+cur('booking.html')+'>Book your bounce</a>'+
       '<button class="sn-menu" id="snMenu" type="button" aria-expanded="false" aria-controls="snMenuPanel"><i aria-hidden="true"></i><span>Menu</span></button>';
-    var m=document.createElement('div');m.className='snm';m.id='snMenuPanel';m.setAttribute('role','dialog');m.setAttribute('aria-label','Menu');
+    var m=document.createElement('div');m.className='snm';m.id='snMenuPanel';m.setAttribute('role','dialog');m.setAttribute('aria-label','Menu');m.setAttribute('data-lenis-prevent','');
     m.innerHTML='<div class="snm-in">'+
       '<nav aria-label="The journey"><p class="snm-k">The journey</p><ol>'+journey+'</ol></nav>'+
       '<div class="snm-side"><h2>Ready to <em>bounce?</em></h2>'+
@@ -214,7 +216,7 @@
 
 /* ---- Quick pay: full-screen InstaPay QR for paying on the spot (footer/menu "Quick pay", or erikalife.com/#pay) ---- */
 (function(){
-  var css='.qp{position:fixed;inset:0;z-index:300;background:#2A1222;color:#FBF7F4;display:none;overflow:auto;font-family:"DM Sans",system-ui,sans-serif}'+
+  var css='.qp{position:fixed;inset:0;z-index:300;background:#2A1222;color:#FBF7F4;display:none;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;font-family:"DM Sans",system-ui,sans-serif}'+
   '.qp.on{display:block}.qp-in{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px 20px 34px;gap:14px}'+
   '.qp-k{margin:0;font-size:15px;color:#F4B6CF}.qp-amt{margin:0;font:400 clamp(48px,14vw,76px)/1 "Playfair Display",Georgia,serif}'+
   '.qp-to{margin:0;font-size:15px;opacity:.85}.qp-to b{font-weight:500;opacity:1}'+
@@ -229,7 +231,7 @@
   var box,lock=null;
   function amount(){var a=+window.ERIKA_QUICK_PAY_AMOUNT;if(a)return a;var E=(window.ERIKA_EVENTS||[]).filter(function(e){return !e.endUTC||e.endUTC>Date.now()});return (E[0]&&E[0].price)||500}
   function build(){
-    box=document.createElement('div');box.className='qp';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label','Quick pay with InstaPay');
+    box=document.createElement('div');box.className='qp';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label','Quick pay with InstaPay');box.setAttribute('data-lenis-prevent','');
     box.innerHTML='<button class="qp-x" type="button" aria-label="Close">&times;</button><div class="qp-in">'+
       '<p class="qp-k">Quick pay with InstaPay</p><p class="qp-amt"><span data-qp-amt></span> EGP</p>'+
       '<p class="qp-to">to <b data-qp-name></b></p>'+
