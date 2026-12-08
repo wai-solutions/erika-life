@@ -39,6 +39,16 @@ window.ERIKA_EVENTS = [
 ];
 window.ERIKA_OFFER = 'December 2026 special, limited time';
 
+/* ---------- Early bird (next bounce experience, date not announced yet) ----------
+   Shown on the home card, news bar, calendar and booking page while no dated event is coming up.
+   People leave name + phone (+ WhatsApp if different). Saved in admin Requests, topic "Early bird".
+   Once the date is set: add the event to ERIKA_EVENTS above, message the early birds first, then set this to null. */
+window.ERIKA_EARLY = {
+  id: 'madinaty-xmas-2026', title: 'Christmas bounce experience', place: 'Madinaty Central Park', area: 'Madinaty, New Cairo',
+  when: 'Last week of December 2026', whenShort: 'Last week of December', audience: '', map: 'https://share.google/YDItd9reAGVfaJrid',
+  price: 500, was: 0, spots: 11
+};
+
 /* ---------- derived values (no need to edit) ---------- */
 (function () {
   var DAYF = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
