@@ -301,6 +301,8 @@ s.was{color:var(--mute);font-size:.7em;margin-right:6px;text-decoration-thicknes
 .eb .btn{width:100%;justify-content:center}
 .eb .eb-note{margin:10px 0 0;font-size:.85rem;max-width:none;text-align:left}
 .eb-row.eb-one{grid-template-columns:1fr}
+.eb-photo{display:block;width:100%;max-width:640px;aspect-ratio:16/9;object-fit:cover;border-radius:16px;margin:0 auto 18px}
+.ev-photo{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;margin:0 0 14px}
 @media(max-width:560px){.eb-row{grid-template-columns:1fr}.full{padding:32px 20px}}
 .full .btn-ghost{color:#fff;border-color:rgba(255,255,255,.6)}
 .full .btn-ghost:hover{background:#fff;color:var(--plum)}
@@ -450,7 +452,7 @@ s.was{color:var(--mute);font-size:.7em;margin-right:6px;text-decoration-thicknes
 </div></div>
 <div class="toast" id="toast"></div>
 
-<script src="js/erika-config.js?v=9"></script>
+<script src="js/erika-config.js?v=10"></script>
 <script src="js/erika-calendar.js?v=4"></script>
 <script>
 (()=>{
@@ -523,6 +525,9 @@ function showEarly(){
   $('.eb-k').textContent='Save my early bird spot';
   $('#ebPhone').placeholder='Your phone number';$('#ebWaRow').hidden=false;
   $('#ebMap').href=EB.map;$('#ebMap').hidden=false;$('#askSpot').hidden=true;
+  if(EB.photo&&!$('.eb-photo')){const im=()=>{const i=document.createElement('img');i.src=EB.photo;i.alt=EB.photoAlt||EB.place;i.loading='lazy';return i};
+    const a=im();a.className='eb-photo';$('#fullBox').insertBefore(a,$('#fullText').nextSibling);
+    const b=im();b.className='ev-photo';$('#evCard').insertBefore(b,$('#evCard').firstChild)}
 }
 
 function nameOk(){return $('#name').value.trim().length>=2}
