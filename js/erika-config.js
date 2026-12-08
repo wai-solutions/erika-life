@@ -46,7 +46,7 @@ window.ERIKA_OFFER = 'December 2026 special, limited time';
 window.ERIKA_EARLY = {
   id: 'madinaty-xmas-2026', title: 'Christmas bounce experience', place: 'Madinaty Central Park', area: 'Madinaty, New Cairo',
   when: 'Last week of December 2026', whenShort: 'Last week of December', audience: '', map: 'https://share.google/YDItd9reAGVfaJrid',
-  price: 500, was: 0, spots: 11,
+  price: 500, was: 850, spots: 11,
   photo: 'img/madinaty-park.jpg', page: 'madinaty.html', photoAlt: 'Madinaty Central Park, the big lawn with palm trees'
 };
 
