@@ -103,7 +103,7 @@
       }).join('');
       var EB = window.ERIKA_EARLY, upcoming = EV.some(function (e) { return e.endUTC > Date.now(); });
       var soon = (EB && !upcoming)
-        ? '<a class="bc-soon" href="booking.html#early" style="display:block;color:inherit;text-decoration:none"><b>Next stop: ' + esc(EB.place) + '</b>' + esc(EB.title) + '. ' + esc(EB.when) + ', date and time coming soon. ' + EB.price + ' EGP, only ' + (EB.spots || 11) + ' spots. <u>Save your early bird spot</u></a>'
+        ? '<a class="bc-soon" href="' + esc(EB.page || 'booking.html#early') + '" style="display:block;color:inherit;text-decoration:none"><b>Next stop: ' + esc(EB.place) + '</b>' + esc(EB.title) + '. ' + esc(EB.when) + ', date and time coming soon. ' + EB.price + ' EGP, only ' + (EB.spots || 11) + ' spots. <u>Save your early bird spot</u></a>'
         : '<div class="bc-soon"><b>Next stop: a surprise</b>New places, new people, new experiences. Each bounce experience appears here as we announce it.</div>';
       el.innerHTML = '<div class="bc-box"><div class="bc-head"><b>' + MON[cur.m] + ' ' + cur.y + '</b>' +
         '<button type="button" data-m="-1" aria-label="Previous month"' + (mi <= minM ? ' disabled' : '') + '>&lsaquo;</button>' +

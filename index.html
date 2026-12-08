@@ -633,7 +633,8 @@ ul.ticks li::before{content:"";flex:none;width:9px;height:9px;border-radius:50% 
 
 .invite{background:var(--plum2);border-radius:34px;padding:clamp(24px,4vw,48px);position:relative;overflow:hidden}
 .invite::after{content:"";position:absolute;right:-80px;top:-80px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(229,99,154,.35),rgba(229,99,154,0) 70%);pointer-events:none}
-.inv-photo{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:22px;margin:0 0 22px;position:relative;z-index:1}
+.inv-photo{display:block;width:100%;aspect-ratio:16/9;border-radius:22px;margin:0 0 22px;position:relative;z-index:1;overflow:hidden;text-decoration:none}
+.inv-photo img{width:100%;height:130%;object-fit:cover;margin-top:-15%;will-change:transform}
 .inv-photo-c{font-size:.85rem;opacity:.75;margin:-14px 0 18px;position:relative;z-index:1}
 .inv-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px 30px}
 .inv-k{margin:0 0 6px;color:var(--rose2);font-size:16px}
@@ -727,7 +728,7 @@ h2 .ek,h1 .ek{height:1.2em;vertical-align:-.3em}
   <button class="skip" type="button">Skip intro</button>
 </div>
 
-<div data-site-nav></div><script src="js/site-nav.js?v=20"></script>
+<div data-site-nav></div><script src="js/site-nav.js?v=21"></script>
 
 <div class="stem" aria-hidden="true"><i></i><b><svg><use href="#bloom"/></svg></b></div>
 <div class="cur" aria-hidden="true"></div>
@@ -938,8 +939,8 @@ h2 .ek,h1 .ek{height:1.2em;vertical-align:-.3em}
 
 <div data-site-footer></div>
 
-<script src="js/erika-config.js?v=10"></script>
-<script src="js/erika-calendar.js?v=4"></script>
+<script src="js/erika-config.js?v=11"></script>
+<script src="js/erika-calendar.js?v=5"></script>
 <script src="js/gsap.min.js"></script>
 <script src="js/ScrollTrigger.min.js"></script>
 <script src="js/lenis.min.js"></script>
@@ -1226,11 +1227,12 @@ if(hasG&&!RM){
     $('.inv-price').innerHTML=(EB.was?'<s>'+EB.was+'</s> ':'')+'<b>'+EB.price+' EGP</b> · Christmas special, limited spots';
     t('#invDay',EB.whenShort||EB.when);t('#invTime','Date and time coming soon');
     hide('#cd','.cd-bar','#cdMsg');
-    const b=$('#invBook');b.textContent='Save my early bird spot';b.href='booking.html#early';b.removeAttribute('target');
+    const b=$('#invBook');b.textContent='Save my early bird spot';b.href=EB.page||'booking.html#early';b.removeAttribute('target');
     $('#invMap').href=EB.map;
-    if(EB.photo){const f=document.createElement('img');f.className='inv-photo';f.src=EB.photo;f.alt=EB.photoAlt||EB.place;f.loading='lazy';
+    if(EB.photo){const f=document.createElement('a');f.className='inv-photo';f.href=EB.page||'booking.html#early';const fi=document.createElement('img');fi.src=EB.photo;fi.alt=EB.photoAlt||EB.place;fi.loading='lazy';f.appendChild(fi);
       const c=document.createElement('p');c.className='inv-photo-c';c.textContent=EB.place+', '+(EB.area||'');
-      const inv=$('#invite');inv.insertBefore(c,inv.firstChild);inv.insertBefore(f,c)}
+      const inv=$('#invite');inv.insertBefore(c,inv.firstChild);inv.insertBefore(f,c);
+      if(hasG&&!RM)gsap.fromTo(fi,{yPercent:-12},{yPercent:12,ease:'none',scrollTrigger:{trigger:f,start:'top bottom',end:'bottom top',scrub:true}})}
     return}
   if(now>=E0.endUTC){earlyBird('Be first for the <em>next one.</em>','Our last bounce experience is closed. The next date and place are coming soon. Get your early bird spot and we message you first, once booking opens.','Next bounce experience · Coming soon');return}
   if(now>=E0.startUTC){earlyBird('We are bouncing <em>right now.</em>','Booking for this one is closed. Get your early bird spot and we message you first for the next one.','Happening now · '+E0.place);return}
