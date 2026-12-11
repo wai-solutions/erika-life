@@ -149,7 +149,7 @@
     var t=function(x){return String(x).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})};
     var sep=' <span class="sep">·</span> ',txt;
     if(e){
-      bar.href='booking.html#'+e.id;bar.removeAttribute('target');
+      bar.href=e.page||('booking.html#'+e.id);bar.removeAttribute('target');
       var more=E.length>1?sep+(E.length-1)+' more in the calendar':'';
       txt='Next bounce experience'+sep+'<b>'+t(e.dayLabel.replace(/ \d{4}$/,''))+', '+t(e.startLabel)+'</b>'+sep+t(e.place)+(e.audience?sep+t(e.audience):'')+(e.price?sep+(e.was?'<s>'+e.was+'</s> ':'')+e.price+' EGP':'')+more+sep+'<span class="cta">Save your spot</span>';
     }else if(window.ERIKA_EARLY){

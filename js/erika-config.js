@@ -37,7 +37,10 @@ window.ERIKA_EVENTS = [
   { id: 'hsc-2026-12-01', place: 'Heliopolis Sporting Club, Heliopolis branch', studio: 'Heliopolis Sporting Club', area: 'Heliopolis, Cairo', date: '2026-12-01', time: '19', minutes: 60,
     audience: 'Heliopolis Club members only', membersOnly: false, map: 'https://maps.app.goo.gl/WR7QdTBFvLuyEJ1t6', price: 500, was: 850 },
   { id: 'hsc-shorouk-2026-12-12', place: 'Heliopolis Sporting Club, El Shorouk branch', studio: 'Heliopolis Sporting Club El Shorouk', area: 'El Shorouk City, Cairo', date: '2026-12-12', time: '11', minutes: 60,
-    audience: 'Heliopolis Club members only', membersOnly: false, map: 'https://share.google/4P9APLPuzqcVgUrC5', price: 500, was: 800 }
+    audience: 'Heliopolis Club members only', membersOnly: false, map: 'https://share.google/4P9APLPuzqcVgUrC5', price: 500, was: 800,
+    page: 'shorouk.html', photo: 'img/shorouk-club.jpg', photoAlt: 'Heliopolis Sporting Club, El Shorouk branch, green lawns and palm trees',
+    headline: '<span class="ln"><span>Saturday bounce</span></span><span class="ln"><span>at <em>Heliopolis Club</em></span></span><span class="ln"><span><em>El Shorouk.</em></span></span>',
+    blurb: 'Rebound boots in the green heart of the club, palm trees around you, music up. A morning bounce experience with Erika, full of joy and power.' }
 ];
 window.ERIKA_OFFER = 'December 2026 special, limited time';
 
