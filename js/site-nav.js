@@ -151,7 +151,7 @@
     if(e){
       bar.href='booking.html#'+e.id;bar.removeAttribute('target');
       var more=E.length>1?sep+(E.length-1)+' more in the calendar':'';
-      txt='Next bounce experience'+sep+'<b>'+t(e.dayLabel.replace(/ \d{4}$/,''))+', '+t(e.startLabel)+'</b>'+sep+t(e.place)+(e.audience?sep+t(e.audience):'')+(e.price?sep+(e.was?'<s>'+e.was+'</s> ':'')+e.price+' EGP':'')+more+sep+'<span class="cta">Book your spot</span>';
+      txt='Next bounce experience'+sep+'<b>'+t(e.dayLabel.replace(/ \d{4}$/,''))+', '+t(e.startLabel)+'</b>'+sep+t(e.place)+(e.audience?sep+t(e.audience):'')+(e.price?sep+(e.was?'<s>'+e.was+'</s> ':'')+e.price+' EGP':'')+more+sep+'<span class="cta">Save your spot</span>';
     }else if(window.ERIKA_EARLY){
       var eb=window.ERIKA_EARLY;bar.href=eb.page||'booking.html#early';bar.removeAttribute('target');
       txt=t(eb.title)+sep+'<b>'+t(eb.place)+'</b>'+sep+t(eb.whenShort||eb.when)+sep+(eb.was?'<s>'+eb.was+'</s> ':'')+eb.price+' EGP'+sep+'Only '+(eb.spots||11)+' spots'+sep+'<span class="cta">Save your early bird spot</span>';
