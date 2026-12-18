@@ -108,7 +108,7 @@
     m.innerHTML='<div class="snm-in">'+
       '<nav aria-label="The journey"><p class="snm-k">The journey</p><ol>'+journey+'</ol></nav>'+
       '<div class="snm-side"><h2>Ready to <em>bounce?</em></h2>'+
-        '<div class="snm-acts"><a class="a1" href="booking.html"'+cur('booking.html')+'>Book your bounce</a><a class="a2" href="boots.html"'+cur('boots.html')+'>Get your boots</a><a class="a2" data-community href="#" target="_blank" rel="noopener">Join Erika community</a><a class="a2" data-quick-pay href="#pay">Quick pay</a></div>'+
+        '<div class="snm-acts"><a class="a1" href="booking.html"'+cur('booking.html')+'>Book your bounce</a><a class="a2" href="boots.html"'+cur('boots.html')+'>Get your boots</a><a class="a2" data-community href="#" target="_blank" rel="noopener">Join Erika community</a><a class="a2" data-quick-pay href="#pay">Quick pay</a><a class="a2" href="partners.html"'+cur('partners.html')+'>Partner with Erika</a></div>'+
         (HOME?'':'<a class="snm-home" href="index.html">← Back to home</a>')+
         '<div class="snm-soc"><p class="snm-k">Follow Erika</p><div class="soc">'+SOC+'</div></div>'+
       '</div></div>';
@@ -180,7 +180,7 @@
       '<div><a class="sf-brand" href="'+(HOME?'#top':'index.html')+'"'+go+' aria-label="Erika Life, home"><svg aria-hidden="true"><use href="#bloom"/></svg><span class="ek" aria-hidden="true" style="height:46px"><svg><use href="#wm"/></svg></span></a>'+
         '<p class="sf-tag">'+WM+' Life | Bounce Experiences | Bounce experience classes with boots. New places, new people, new experiences.<br>From Hungary to Egypt, from Egypt to worldwide.<br>Where joy meets power. Where souls go back to nature.</p></div>'+
       '<nav aria-label="Footer journey"><h3>The journey</h3><ol>'+journey+'</ol></nav>'+
-      '<div><h3>Ready to bounce?</h3><div class="sf-acts"><a class="a1" href="booking.html">Book your bounce</a><a class="a2" href="boots.html">Get your boots</a><a class="a3" data-community href="#" target="_blank" rel="noopener">Join Erika community</a><a class="a2" data-quick-pay href="#pay">Quick pay</a></div>'+
+      '<div><h3>Ready to bounce?</h3><div class="sf-acts"><a class="a1" href="booking.html">Book your bounce</a><a class="a2" href="boots.html">Get your boots</a><a class="a3" data-community href="#" target="_blank" rel="noopener">Join Erika community</a><a class="a2" data-quick-pay href="#pay">Quick pay</a><a class="a2" href="partners.html"'+cur('partners.html')+'>Partner with Erika</a></div>'+
         '<h3 style="margin-top:30px">Follow Erika</h3><div class="soc">'+SOC+'</div></div>'+
       '</div>'+
       '<div class="sf-c"><span>© 2026 '+WM+' Life</span><span>Bounce experiences in Egypt</span></div>';
