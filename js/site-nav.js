@@ -53,11 +53,13 @@
   '.snm-acts a[aria-current]{box-shadow:0 0 0 3px #E5639A}'+
   '.snm-home{display:inline-block;margin-top:18px;font-size:15px;opacity:.7}'+
   '.snm-soc{margin-top:34px}'+
-  '.soc{display:flex;flex-wrap:wrap;gap:12px}'+
+  '*:has(>.soc){container-type:inline-size}'+
+  '.soc{display:grid;grid-template-columns:repeat(3,max-content);gap:12px}'+
+  '@container (min-width:288px){.soc{grid-template-columns:repeat(5,max-content)}}'+
   '.soc a{flex:none;box-sizing:border-box;width:48px;height:48px;aspect-ratio:1/1;border-radius:50%;display:grid;place-items:center;border:1.5px solid currentColor;transition:background .25s,color .25s,border-color .25s,transform .3s cubic-bezier(.3,1.8,.5,1)}'+
   '.soc a:hover{background:#CC3370;border-color:#CC3370;color:#fff;transform:translateY(-3px)}'+
   '.soc svg{width:22px;height:22px;flex:none}'+
-  '@media(max-width:480px){.soc{gap:10px}.soc a{width:44px;height:44px}.soc svg{width:20px;height:20px}}'+
+  '@media(max-width:480px){.soc{gap:10px}.soc a{width:44px;height:44px}.soc svg{width:20px;height:20px}}@container (min-width:260px){@media(max-width:480px){.soc{grid-template-columns:repeat(5,max-content)}}}'+
   'body.sn-lock{overflow:hidden}'+
   '@media(max-width:860px){.snm-in{grid-template-columns:minmax(0,1fr);align-items:start;gap:30px;padding-top:96px}.snm-side{border-left:0;padding-left:0;border-top:1px solid rgba(251,247,244,.14);padding-top:26px}.snm ol a{font-size:clamp(26px,7vw,36px);padding:3px 0}.snm-acts{max-width:none}}'+
   '@media(max-width:860px){.snm-in{gap:14px;padding-top:max(78px,10vh);padding-bottom:calc(24px + env(safe-area-inset-bottom))}.snm-k{margin-bottom:8px}.snm ol a{font-size:clamp(20px,min(6vw,3.3vh),32px);line-height:1.18;padding:1px 0}.snm-side{padding-top:16px}.snm-side h2{font-size:clamp(22px,min(6vw,3.4vh),30px);margin-bottom:12px}.snm-acts{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:dense;gap:8px}.snm-acts [data-community]{grid-column:1/-1}.sn.open{background:#2A1222!important}.snm-acts a{min-height:44px;font-size:15px;padding:0 10px;text-align:center}.snm-acts .a1{grid-column:1/-1}.snm-soc{margin-top:16px;padding-right:76px}.snm-soc .snm-k{display:none}.snm .soc a{width:42px;height:42px}.snm .soc svg{width:19px;height:19px}}'+
