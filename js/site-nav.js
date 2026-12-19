@@ -53,14 +53,17 @@
   '.snm-acts a[aria-current]{box-shadow:0 0 0 3px #E5639A}'+
   '.snm-home{display:inline-block;margin-top:18px;font-size:15px;opacity:.7}'+
   '.snm-soc{margin-top:34px}'+
-  '*:has(>.soc){container-type:inline-size}'+
-  '.soc{--s:48px;--g:12px;display:grid;grid-template-columns:repeat(6,calc((var(--s) + var(--g))/2));row-gap:var(--g)}'+
-  '.soc a{grid-column:span 2}.soc a:nth-child(4){grid-column:2/4}.soc a:nth-child(5){grid-column:4/6}'+
-  '@container (min-width:288px){.soc{grid-template-columns:repeat(5,var(--s));column-gap:var(--g)}.soc a:nth-child(n){grid-column:auto}}'+
+  '.soc{--s:48px;--g:12px;display:flex;gap:var(--g)}'+
   '.soc a{flex:none;box-sizing:border-box;width:var(--s);height:var(--s);aspect-ratio:1/1;border-radius:50%;display:grid;place-items:center;border:1.5px solid currentColor;transition:background .25s,color .25s,border-color .25s,transform .3s cubic-bezier(.3,1.8,.5,1)}'+
   '.soc a:hover{background:#CC3370;border-color:#CC3370;color:#fff;transform:translateY(-3px)}'+
   '.soc svg{width:22px;height:22px;flex:none}'+
-  '@media(max-width:480px){.soc{--s:44px;--g:10px}.soc svg{width:20px;height:20px}}@container (min-width:260px){@media(max-width:480px){.soc{grid-template-columns:repeat(5,var(--s));column-gap:var(--g)}.soc a:nth-child(n){grid-column:auto}}}'+
+  '@media(max-width:480px){.soc{--s:44px;--g:10px}.soc svg{width:20px;height:20px}}'+
+  '.sf-soc{margin-top:clamp(44px,6vw,72px);display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}'+
+  '.sf-soc p{margin:0;font-size:16px;opacity:.85}'+
+  '@keyframes sfb{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}'+
+  '.sf-soc .soc a{animation:sfb 2.6s ease-in-out infinite}.sf-soc .soc a:nth-child(2){animation-delay:.15s}.sf-soc .soc a:nth-child(3){animation-delay:.3s}.sf-soc .soc a:nth-child(4){animation-delay:.45s}.sf-soc .soc a:nth-child(5){animation-delay:.6s}.sf-soc .soc a:hover{animation-play-state:paused}'+
+  '@media(prefers-reduced-motion:reduce){.sf-soc .soc a{animation:none}}'+
+  '.sf-soc+.sf-c{margin-top:clamp(36px,5vw,56px)}'+
   'body.sn-lock{overflow:hidden}'+
   '@media(max-width:860px){.snm-in{grid-template-columns:minmax(0,1fr);align-items:start;gap:30px;padding-top:96px}.snm-side{border-left:0;padding-left:0;border-top:1px solid rgba(251,247,244,.14);padding-top:26px}.snm ol a{font-size:clamp(26px,7vw,36px);padding:3px 0}.snm-acts{max-width:none}}'+
   '@media(max-width:860px){.snm-in{gap:14px;padding-top:max(78px,10vh);padding-bottom:calc(24px + env(safe-area-inset-bottom))}.snm-k{margin-bottom:8px}.snm ol a{font-size:clamp(20px,min(6vw,3.3vh),32px);line-height:1.18;padding:1px 0}.snm-side{padding-top:16px}.snm-side h2{font-size:clamp(22px,min(6vw,3.4vh),30px);margin-bottom:12px}.snm-acts{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:dense;gap:8px}.snm-acts [data-community]{grid-column:1/-1}.sn.open{background:#2A1222!important}.snm-acts a{min-height:44px;font-size:15px;padding:0 10px;text-align:center}.snm-acts .a1{grid-column:1/-1}.snm-soc{margin-top:16px;padding-right:76px}.snm-soc .snm-k{display:none}.snm .soc a{width:42px;height:42px}.snm .soc svg{width:19px;height:19px}}'+
@@ -186,8 +189,9 @@
         '<p class="sf-tag">'+WM+' Life | Bounce Experiences | Bounce experience classes with boots. New places, new people, new experiences.<br>From Hungary to Egypt, from Egypt to worldwide.<br>Where joy meets power. Where souls go back to nature.</p></div>'+
       '<nav aria-label="Footer journey"><h3>The journey</h3><ol>'+journey+'</ol></nav>'+
       '<div><h3>Ready to bounce?</h3><div class="sf-acts"><a class="a1" href="booking.html">Book your bounce</a><a class="a2" href="boots.html">Get your boots</a><a class="a3" data-community href="#" target="_blank" rel="noopener">Join Erika community</a><a class="a2" data-quick-pay href="#pay">Quick pay</a><a class="a2" href="partners.html"'+cur('partners.html')+'>Partner with Erika</a></div>'+
-        '<h3 style="margin-top:30px">Follow Erika</h3><div class="soc">'+SOC+'</div></div>'+
+        '</div>'+
       '</div>'+
+      '<div class="sf-soc"><p>Follow our bouncing steps</p><div class="soc">'+SOC+'</div></div>'+
       '<div class="sf-c"><span>© 2026 '+WM+' Life</span><span>Bounce experiences in Egypt</span></div>';
     fslot.replaceWith(f);
   }
